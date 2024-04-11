@@ -107,17 +107,6 @@ def get_bet():
             print("Enter a number")
     return amount
 
-
-def main():
-    balance = deposit();
-    while True:
-        print(f"Current balance is ${balance}")
-        ans = input("Press enter to spin (q to quit).")
-        if ans == 'q':
-            break
-        balance += spin(balance)
-    print(f"You left with ${balance}")
-
 def spin(balance):
     balance = deposit()
     lines = get_number_of_lines();
@@ -135,6 +124,16 @@ def spin(balance):
     print(f"You won {winnings}")
     print(f"You won on lines", winnings_lines)
     return winnings - totalBet;
+
+def main():
+    balance = deposit();
+    while True:
+        print(f"Current balance is ${balance}")
+        ans = input("Press enter to spin (q to quit).")
+        if ans == 'q':
+            break
+        balance += spin(balance)
+    print(f"You left with ${balance}")
 
 
 main()
