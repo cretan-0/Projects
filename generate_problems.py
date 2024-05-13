@@ -1,3 +1,7 @@
+# https://leetcode.com/problems/number-of-good-pairs/description/
+
+
+
 import random
 import time
 
@@ -20,7 +24,7 @@ def generate_problem():
     return expr, answer
 
 
-for participant in range(NUMBER_OF_STUDENTS):
+for participant in range(1, NUMBER_OF_STUDENTS+1):
     wrong = 0
     input("Press enter to start student #" + str(participant))
     print("--------------------")
@@ -39,12 +43,9 @@ for participant in range(NUMBER_OF_STUDENTS):
     print("Nice work! You finished in", total_time, "time")
 
 for i, t in enumerate(list_times):
-    
     participations_and_time[i] = t
+    fastest_participant = min(participations_and_time, key=participations_and_time.get)
+    time_of_fastest_participant = participations_and_time[fastest_participant]
+print("The fastest student is ", fastest_participant + 1, "and his time is", time_of_fastest_participant)
 
-print(participations_and_time)
 
-
-
-#def main() -> None:
-   # generate_problem()
