@@ -1,0 +1,51 @@
+import pymongo
+
+client = pymongo.MongoClient("mongodb://localhost:27017/")
+
+db = client["school"]
+
+student = db["student"]
+classes = db["classes"]
+professors = db["professors"]
+grades = db["grades"]
+
+
+
+def add_student(first_name, last_name, age):
+    document = {
+    "First name": first_name,
+    "Last name": last_name,
+    "Age": age
+    }
+    return student.insert_one(document)
+
+def add_profesor(first_name, last_name, subject):
+    document = {
+        "First name": first_name,
+        "Last name": last_name,
+        "Subject": subject
+    }
+    return professors.insert_one(document)
+
+def add_class(class_name, student_id, profesor_id):
+    document = {
+        "Class name": class_name,
+        "Student ID": student_id,
+        "Profesor ID": profesor_id
+    }
+    return classes.insert_one(document)
+
+def add_grades(student_id, profesor_id, class_id, project, grade):
+    document = {
+        "student id": student_id,
+        "profesor id": profesor_id,
+        "class id": class_id,
+        "project": project,
+        "grade": grade
+    }
+    return grades.insert_one(document)
+
+new_student = add_student("Ion", "Andrei", 20)
+#new_professor = add_profesor("Alex", "Resceanu", "JavaScript")
+#new_class = add_class("SDA", new_student.inserted_id, new_professor.inserted_id)
+#student.delete_many({"First name": "Ion"})
