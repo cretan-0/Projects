@@ -1,4 +1,3 @@
-/*
 Descriere Proiect
 
 Proiectul constă în realizarea unui kit de dezvoltare bazat pe microcontrollerul PIC18F8722,
@@ -33,4 +32,3 @@ Fișiere sursă importante:
 - main.c
     Codul principal al aplicației, configurațiile microcontrollerului și
     funcțiile de interfațare cu pinii digitali.
-*/
